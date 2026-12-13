@@ -1,0 +1,11 @@
+import type { Metadata } from 'next';
+import './globals.css';
+
+export const metadata: Metadata = {
+  title: 'Sabarinath PS — Creative Developer & UI/UX Designer',
+  description: 'Selected work in web development, UI/UX, digital products and visual design by Sabarinath PS.',
+};
+
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+  return <html lang="en"><body>{children}</body></html>;
+}
