@@ -28,6 +28,7 @@ const projects: Project[] = [
     year: '2026',
     visual: 'naaz',
     tags: ['Next.js', 'UI Development', 'E-commerce'],
+    liveUrl: 'https://naazsports.com',
     images: [
       { src: '/work/naazsports-homepage.jpg', alt: 'NaazSports storefront hero section', label: '01 / STOREFRONT HERO' },
       { src: '/work/naazsports-catalog.jpg', alt: 'NaazSports product catalog and jersey grid', label: '02 / PRODUCT CATALOG' },
@@ -84,17 +85,6 @@ const projects: Project[] = [
   },
   {
     number: '05',
-    name: 'QR Guard AI',
-    type: 'AI Security / Full-Stack',
-    status: 'Completed',
-    description: 'An intelligent QR scam and phishing detection platform pairing a Next.js frontend with a PyTorch + Flask neural scoring engine and heuristic URL risk analyzer.',
-    year: '2026',
-    visual: 'qrguard',
-    tags: ['PyTorch', 'Flask', 'Next.js'],
-    repoUrl: 'https://github.com/sabari12nath/QR-phishing-detection-backend',
-  },
-  {
-    number: '06',
     name: 'AegisCode',
     type: 'AI Engineering / Multi-Agent',
     status: 'Completed',
@@ -104,21 +94,6 @@ const projects: Project[] = [
     tags: ['Python', 'Multi-Agent LLM', 'AI Systems'],
     repoUrl: 'https://github.com/sabari12nath/Agile-LLM-Multii-Agent-System',
   },
-  {
-    number: '07',
-    name: 'News Categorizer AI',
-    type: 'AI / Multimedia Web App',
-    status: 'Completed',
-    description: 'A full-stack multimedia news categorization and summarization app powered by Gemini AI — analyzing PDFs, video, audio, and text across 8 topics and 12+ languages.',
-    year: '2026',
-    visual: 'news',
-    tags: ['Next.js', 'Gemini AI', 'TypeScript'],
-    images: [
-      { src: '/work/news-classify.png', alt: 'NewsClassify AI-powered news intelligence hero interface', label: '01 / HERO INTERFACE' },
-    ],
-    liveUrl: 'https://news-classifier-nine.vercel.app',
-    repoUrl: 'https://github.com/sabari12nath/news_classifier',
-  },
 ];
 
 const marqueeItems = ['DESIGN WITH INTENT', 'BUILD WITH CURIOSITY', 'MAKE IT USEFUL', 'STAY EXPERIMENTAL'];
@@ -126,11 +101,7 @@ const marqueeItems = ['DESIGN WITH INTENT', 'BUILD WITH CURIOSITY', 'MAKE IT USE
 function ProjectArtwork({ project }: { project: Project }) {
   return <div className={`project-art art-${project.visual}`}>
     <div className="art-top"><span>SELECTED WORK / {project.number}</span><span>{project.year}</span></div>
-    {project.visual === 'nfc' && <><div className="nfc-orbit orbit-one"/><div className="nfc-orbit orbit-two"/><div className="nfc-core">NFC<br/><b>NEXUS</b></div><div className="nfc-caption">TAP INTO<br/>POSSIBILITY ↗</div></>}
-    {project.visual === 'brandknew' && <><div className="bk-kicker">EDITION / 2026</div><div className="bk-title">BRAND<br/><span>KNEW.</span></div><div className="bk-sub">STORIES WORTH SHARING.</div></>}
-    {project.visual === 'qrguard' && <><div className="qr-frame"><span className="qr-c tl"/><span className="qr-c tr"/><span className="qr-c bl"/><span className="qr-c br"/><div className="qr-scan-line"/><b>QR GUARD<br/><i>AI</i></b></div><div className="qr-label">NEURAL PHISHING<br/>RISK ENGINE</div></>}
     {project.visual === 'aegis' && <><div className="aegis-nodes"><span>PLAN</span><b>→</b><span>BUILD</span><b>→</b><span>VERIFY</span></div><div className="aegis-word">AEGIS<br/><span>CODE.</span></div><div className="aegis-label">SECURE MULTI-AGENT<br/>FRAMEWORK</div></>}
-    {project.visual === 'news' && <><div className="news-chips"><span>TECH</span><span>WORLD</span><span>SCIENCE</span><span>POLICY</span></div><div className="news-word">NEWS<br/><i>CLASSIFIER</i></div><div className="news-label">MULTIMEDIA GEMINI AI · 12+ LANGUAGES</div></>}
     <div className="art-index">S / {project.number}</div>
   </div>;
 }
@@ -237,7 +208,7 @@ export default function Portfolio() {
     <section className="intro section-pad" id="about"><div className="section-kicker"><span>01 / THE PERSON</span><span>A LITTLE CONTEXT</span></div><div className="intro-layout"><div className="intro-main"><h2>I LIKE MAKING<br/>COMPLEX THINGS<br/><em>FEEL SIMPLE.</em></h2><div className="intro-copy"><p className="intro-lead">I’m Sabarinath — a creative developer and UI/UX designer interested in the space where thoughtful design meets useful technology.</p><p>I move between interfaces, visual systems and frontend code, turning early ideas into digital experiences people can actually use. I care about the details, the feeling of a product and the thinking behind every interaction.</p><div className="skill-list"><span>UI / UX</span><span>FRONTEND</span><span>VISUAL DESIGN</span><span>PRODUCT THINKING</span></div></div></div><div className="intro-portrait-wrap"><div className="intro-portrait"><img src="/profile.jpg" alt="Sabarinath PS portrait"/><div className="portrait-overlay-top"><span>PORTRAIT / 001</span><span>KERALA, IN</span></div><div className="portrait-overlay-bottom"><span>SABARINATH PS</span><span>S®</span></div></div></div></div></section>
 
     <section className="work section-pad" id="work"><div className="section-kicker"><span>02 / SELECTED WORK</span><span>REAL PROJECTS, REAL PROCESS</span></div><div className="work-heading"><h2>MADE TO<br/><em>WORK.</em></h2><p>A selection of digital products and experiences I’ve helped shape. Each project is a different problem, process and possibility.</p></div>
-      <div className="project-list">{projects.map((project,i)=><motion.div key={project.number} className="project-row" initial={{opacity:0,y:28}} whileInView={{opacity:1,y:0}} viewport={{once:true,amount:.15}} transition={{duration:.55,delay:i*.06}}><div className="project-visual"><ProjectGallery project={project} activeIndex={getShotIndex(project.number)} onSelectIndex={(idx)=>setShotIndex(project.number,idx)} onOpen={()=>setActive(project)}/></div><button type="button" className="project-info project-info-btn" onClick={()=>setActive(project)}><div className="project-meta"><span>{project.number} / {project.type}</span><span className={project.status==='In progress'?'status-live':''}>{project.status.toUpperCase()}</span></div><h3>{project.name}</h3><p>{project.description}</p><div className="project-tags">{project.tags.map(tag=><span key={tag}>{tag}</span>)}</div></button><button type="button" className="project-arrow" onClick={()=>setActive(project)} aria-label={`Open ${project.name} details`}><ArrowUpRight/></button></motion.div>)}</div>
+      <div className="project-list">{projects.map((project,i)=><motion.div key={project.number} className="project-row" initial={{opacity:0,y:28}} whileInView={{opacity:1,y:0}} viewport={{once:true,amount:.15}} transition={{duration:.55,delay:i*.06}}><div className="project-visual"><ProjectGallery project={project} activeIndex={getShotIndex(project.number)} onSelectIndex={(idx)=>setShotIndex(project.number,idx)} onOpen={()=>setActive(project)}/></div><div className="project-info"><button type="button" className="project-info-btn" onClick={()=>setActive(project)}><div className="project-meta"><span>{project.number} / {project.type}</span><span className={project.status==='In progress'?'status-live':''}>{project.status.toUpperCase()}</span></div><h3>{project.name}</h3><p>{project.description}</p><div className="project-tags">{project.tags.map(tag=><span key={tag}>{tag}</span>)}</div></button>{(project.liveUrl||project.repoUrl)&&<div className="project-links">{project.liveUrl&&<a href={project.liveUrl} target="_blank" rel="noopener noreferrer" className="project-link-live">{project.liveUrl.replace(/^https?:\/\//,'')} <ArrowUpRight size={12}/></a>}{project.repoUrl&&<a href={project.repoUrl} target="_blank" rel="noopener noreferrer">GITHUB <ArrowUpRight size={12}/></a>}</div>}</div><button type="button" className="project-arrow" onClick={()=>setActive(project)} aria-label={`Open ${project.name} details`}><ArrowUpRight/></button></motion.div>)}</div>
     </section>
 
     <section className="visuals section-pad" id="visuals"><div className="section-kicker"><span>03 / VISUAL EXPERIMENTS</span><span>GRAPHIC DESIGN & ARTWORK</span></div><div className="visuals-head"><h2>THE VISUAL<br/><em>PLAYGROUND.</em></h2><p>Posters, graphic explorations, identity work and other visual experiments belong here. This gallery is ready for your original artwork — no invented client work or stock designs.</p></div><div className="visual-drop"><div className="drop-mark">✳</div><div><span>YOUR WORK, IN MOTION</span><h3>AN ARCHIVE<br/>OF VISUAL IDEAS.</h3><p>Add your exported designs to <code>public/work/</code> and connect them to the gallery data in <code>components/VisualGallery.tsx</code>.</p></div><span className="drop-count">GALLERY<br/>READY TO FILL ↗</span></div><div className="visual-note">THE BEST PORTFOLIO IS AN HONEST ONE. ONLY YOUR ACTUAL WORK GOES HERE.</div></section>
@@ -247,6 +218,6 @@ export default function Portfolio() {
     <section className="contact section-pad" id="contact"><div className="section-kicker"><span>05 / START A CONVERSATION</span><span>HAVE A GOOD ONE IN MIND?</span></div><p className="contact-pre">GOOD IDEAS GET BETTER WHEN THEY’RE SHARED.</p><a className="contact-title" href="mailto:hello@sabarinath.design">LET’S MAKE<br/><em>IT HAPPEN.</em><ArrowUpRight/></a><div className="contact-bottom"><span>AVAILABLE FOR COLLABORATIONS<br/>AND INTERESTING OPPORTUNITIES.</span><a href="mailto:hello@sabarinath.design">HELLO@SABARINATH.DESIGN ↗</a></div></section>
     <footer><a className="footer-brand" href="#home">S<span>®</span></a><span>DESIGNED & BUILT WITH INTENT.</span><span>© 2026 SABARINATH PS</span><a href="#home">BACK TO TOP ↑</a></footer>
 
-    <AnimatePresence>{active && <motion.div className="modal-backdrop" initial={{opacity:0}} animate={{opacity:1}} exit={{opacity:0}} onClick={()=>setActive(null)}><motion.div className="project-modal" initial={{y:30,opacity:0}} animate={{y:0,opacity:1}} exit={{y:20,opacity:0}} onClick={e=>e.stopPropagation()}><button className="modal-close" onClick={()=>setActive(null)} aria-label="Close project details"><X/></button><div className="modal-art"><ProjectGallery project={active} activeIndex={getShotIndex(active.number)} onSelectIndex={(idx)=>setShotIndex(active.number,idx)} inModal/></div><div className="modal-copy"><span>{active.number} / {active.type} / {active.status}</span><h2>{active.name}</h2><p>{active.description}</p><div className="project-tags">{active.tags.map(tag=><span key={tag}>{tag}</span>)}</div>{(active.liveUrl||active.repoUrl)&&<div className="modal-links">{active.liveUrl&&<a href={active.liveUrl} target="_blank" rel="noopener noreferrer" className="modal-link-primary">LIVE SITE <ArrowUpRight size={13}/></a>}{active.repoUrl&&<a href={active.repoUrl} target="_blank" rel="noopener noreferrer">GITHUB <ArrowUpRight size={13}/></a>}</div>}</div></motion.div></motion.div>}</AnimatePresence>
+    <AnimatePresence>{active && <motion.div className="modal-backdrop" initial={{opacity:0}} animate={{opacity:1}} exit={{opacity:0}} onClick={()=>setActive(null)}><motion.div className="project-modal" initial={{y:30,opacity:0}} animate={{y:0,opacity:1}} exit={{y:20,opacity:0}} onClick={e=>e.stopPropagation()}><button className="modal-close" onClick={()=>setActive(null)} aria-label="Close project details"><X/></button><div className="modal-art"><ProjectGallery project={active} activeIndex={getShotIndex(active.number)} onSelectIndex={(idx)=>setShotIndex(active.number,idx)} inModal/></div><div className="modal-copy"><span>{active.number} / {active.type} / {active.status}</span><h2>{active.name}</h2><p>{active.description}</p><div className="project-tags">{active.tags.map(tag=><span key={tag}>{tag}</span>)}</div>{(active.liveUrl||active.repoUrl)&&<div className="modal-links">{active.liveUrl&&<a href={active.liveUrl} target="_blank" rel="noopener noreferrer" className="modal-link-primary">{active.liveUrl.replace(/^https?:\/\//,'')} <ArrowUpRight size={13}/></a>}{active.repoUrl&&<a href={active.repoUrl} target="_blank" rel="noopener noreferrer">GITHUB <ArrowUpRight size={13}/></a>}</div>}</div></motion.div></motion.div>}</AnimatePresence>
   </main>;
 }
